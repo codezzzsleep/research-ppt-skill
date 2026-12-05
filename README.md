@@ -9,7 +9,7 @@
 ![license](https://img.shields.io/badge/license-MIT-green)
 ![output](https://img.shields.io/badge/output-.pptx-orange)
 
-[示例成品](demo/) · [工作原理](#工作原理) · [SKILL.md](research-report-cn/SKILL.md) · [进阶版](https://skillpay.alipay.com/shelf/product?productId=P0806000210832221&merchantId=2088242142310584)
+[示例成品](demo/) · [工作原理](#工作原理) · [SKILL.md](research-report-cn/SKILL.md) · [Pro 免费下载](https://github.com/codezzzsleep/research-ppt-skill/releases/tag/pro-v1.0.0)
 
 </div>
 
@@ -26,7 +26,25 @@
 - **排版自检**：生成前估算每页内容，放不下先自动压缩，仍然放不下就报出页码；警告清零才交付，最后渲染成图片逐页检查。
 - **讲稿备注**：每个内容页带 1–2 句演讲者备注。
 
+## 普通版和 Pro 怎么选
+
+两个版本都免费公开。日常论文精读、文献综述和组会汇报，普通版就可以；需要完整讲稿、提问预演或开题、答辩等场景时，再选择 Pro。
+
+| 能力 | 普通版 `research-report-cn` | Pro `research-report-cn-pro` |
+|---|---|---|
+| 论文精读、综述、组会汇报 | 支持 | 支持 |
+| 数字溯源、论文裁图、排版检查、预览 | 支持 | 支持 |
+| 讲稿 | 每页 1–2 句备注 | 逐页完整讲稿、用时估算和独立的 `_讲稿.md` |
+| 提问预演 | — | 问题、回答要点和对应页码 |
+| 汇报场景 | 以论文精读、综述为主 | 另有进展汇报、开题、中期、毕业答辩的大纲 |
+| 研究框架和技术路线 | — | 新增流程页模板 |
+| 本组配色和字体 | 默认固定风格 | 可从以往的 PPT/PDF 提取配色和字体；版式结构仍固定 |
+
+本仓库主目录维护普通版，Pro 通过 [GitHub Release](https://github.com/codezzzsleep/research-ppt-skill/releases/tag/pro-v1.0.0) 提供 ZIP 安装包。Pro 的计时基于讲稿字数估算，实际时长以演练为准。
+
 ## 安装
+
+### 普通版（默认）
 
 把仓库地址交给你的 agent：
 
@@ -48,6 +66,26 @@
 </details>
 
 运行环境需要 Node.js + pptxgenjs、Python 3 + Pillow、poppler-utils；LibreOffice 可选，用于渲染预览。安装命令写在 `SKILL.md` 里，agent 可以自己装。
+
+### Pro（可选）
+
+从 [Pro Release](https://github.com/codezzzsleep/research-ppt-skill/releases/tag/pro-v1.0.0) 下载附件 **`research-report-cn-pro.zip`**。GitHub 自动生成的 `Source code` 压缩包是普通版仓库快照，Pro 请下载上述附件。
+
+把下载链接交给 agent：
+
+```text
+帮我安装 Pro skill：https://github.com/codezzzsleep/research-ppt-skill/releases/download/pro-v1.0.0/research-report-cn-pro.zip
+```
+
+手动安装时，将 ZIP 解压后的 `research-report-cn-pro/` 文件夹放进 agent 的 skills 目录；支持上传 skill 的客户端也可以直接上传 ZIP。运行依赖与普通版基本相同，PDF 风格提取另用到 poppler-utils 中的 `pdffonts`。
+
+建议按需要安装其中一个版本。Pro 已包含普通版的核心能力；同时安装时，Pro 的指令会优先使用 Pro。继续使用普通版的用户无需安装 Pro。
+
+Pro 使用示例：
+
+```text
+用 research-report-cn-pro 根据这些材料做一份 12 分钟的开题报告，附完整讲稿和提问预演。
+```
 
 ## 使用
 
